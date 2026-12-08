@@ -4,35 +4,38 @@
 
 | Feld | Wert |
 |---|---|
-| Aktueller Challenge-Tag | **Tag 0 – Vorbereitung** (Entwicklung noch NICHT freigegeben) |
-| Phase | Technische Vorbereitung abgeschlossen, warte auf Freigabe |
+| Aktueller Challenge-Tag | **Tag 1 – Projektgrundlage** (Freigabe erteilt 2026-12-08) |
+| Phase | Code-Grundgerüst geschrieben; **wartet auf ersten Build auf dem Windows-Rechner** |
 | Stand vom | 2026-12-08 |
-| Projektpfad (verbindlich) | `E:\UE5\ARKFALL-Neu` (Windows-Rechner des Benutzers) |
-| Planungs-Repository | `dpsillusion-create/d-all-in`, Branch `claude/sharp-sagan-sz2mjt` |
-| Engine (Vorgabe) | Unreal Engine 5.8.4 – **auf dem Zielrechner noch nicht verifiziert** |
+| Projektpfad (verbindlich) | `E:\UE5\ARKFALL-Neu` |
+| Repository | `dpsillusion-create/d-all-in`, Branch `claude/sharp-sagan-sz2mjt` (Projektwurzel = Repo-Wurzel) |
+| Engine | UE 5.8.4 – auf Zielrechner **unverifiziert** |
+| Ausführungsort bisher | Cloud-Container ohne Zugriff auf den Windows-Rechner |
 
-## Erledigt
-- Cloud-Umgebung geprüft: leeres Git-Repository, Linux-Container, **kein Zugriff auf den Windows-Rechner** (keine Remote-Control-Ordner freigegeben).
-- Öffentliche Recherche: UE 5.8 ist erschienen (Juni 2026), Verteilung über Launcher, GitHub und Linux-Seite.
-- Architektur, 10-Tage-Plan, Risikoanalyse und Wiederaufnahme-Dokumente erstellt.
+## Status-Legende
+✅ getestet · 🟨 teilweise getestet · 📝 nur implementiert · ⬜ nicht begonnen · ❌ fehlerhaft
 
-## Nicht erledigt / nicht verifiziert (ehrlich)
-- Projektverzeichnis `E:\UE5\ARKFALL-Neu` **nicht geprüft** (nicht erreichbar).
-- Installierte Engine-Version 5.8.4 **nicht geprüft**.
-- Visual-Studio-Toolchain / Windows SDK / .NET **nicht geprüft**.
-- Dedicated-Server-Fähigkeit der Installation **nicht geprüft** (siehe KNOWN_ISSUES R1).
-- Fab-Zugang **nicht geprüft** – erfordert Epic-Login des Benutzers.
-- Keine Assets, keine Plugins heruntergeladen oder installiert.
-- Kein C++-Code geschrieben, nichts gebaut, nichts getestet.
-
-## Funktionierende Systeme
-- Keine (Entwicklung nicht begonnen).
+## Systeme
+| System | Status | Dateien |
+|---|---|---|
+| .uproject, 4 Targets (Game/Client/Server/Editor), Build.cs | 📝 | `ARKFALL.uproject`, `Source/*.Target.cs` |
+| Log-Kategorien, Modul | 📝 | `Source/ARKFALL/ARKFALL.cpp`, `ArkLog.h` |
+| GameInstance (JoinServer mit `?Profile=`) | 📝 | `Core/ArkGameInstance.*` |
+| GameModeBase/Hub/Mission, Login-Profil, Seamless Travel aktiv | 📝 | `Game/*` |
+| GameState (SessionPhase), PlayerState (ProfileId, CopyProperties) | 📝 | `Game/*` |
+| Character (TP-Kamera, Platzhalter-Körper, Aim-Replikation) | 📝 | `Player/ArkCharacter.*` |
+| Movement mit vorhergesagtem Sprint/Aim (SavedMove-Flags) | 📝 | `Player/ArkCharacterMovementComponent.*` |
+| Enhanced Input zur Laufzeit erzeugt (WASD, Maus, Space, Shift, RMB, LMB) | 📝 | `Player/ArkPlayerController.*` |
+| Konfiguration (Maps, GameModes je Map-Präfix, Port 7777, Input) | 📝 | `Config/*.ini` |
+| Graybox-Maps-Generator (Python, Editor) | 📝 | `Tools/Editor/create_graybox_maps.py` |
+| Start-/Build-/Prüfskripte | 📝 | `Tools/*.bat` |
+| Animationen, Waffen, KI, Loot, Mission, Persistenz | ⬜ | – |
 
 ## Letzte erfolgreiche Tests
-- Keine.
+- Keine. Einziger Check: Python-Syntax des Map-Skripts (py_compile) ✅.
 
 ## Aktuell bearbeitete Aufgabe
-- Keine. Warte auf Freigabe + Klärung der Ausführungsumgebung (siehe NEXT_ACTION.md).
+- Tag-1-Abnahme: Build + 1 Server + 2 Clients. Blockiert durch fehlenden Zugriff auf Windows-Rechner.
 
 ## Nächster konkreter Schritt
 - Siehe `NEXT_ACTION.md`.
